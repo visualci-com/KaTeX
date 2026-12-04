@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KaTeX formulas</title>
+  <link rel="stylesheet" href="../../dist/katex.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px 32px; width: 900px; color: #222; }
+    h2 { font-size: 14px; color: #666; margin: 22px 0 6px; font-weight: 600; }
+    .row { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+    .row .label { width: 260px; font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <!-- Each .tex element is rendered in display mode by the script below. -->
+  <h2>Font commands around fractions (where authors bold or sans a whole expression)</h2>
+  <div class="row"><span class="label">Bold Jacobian entry</span><span class="tex">\mathbf{\dfrac{\partial f_i}{\partial x_j}}</span></div>
+  <div class="row"><span class="label">Sans-serif units</span><span class="tex">v = 12\,\mathsf{\dfrac{m}{s}} \approx 43\,\mathsf{\dfrac{km}{h}}</span></div>
+  <div class="row"><span class="label">Roman derivative operator</span><span class="tex">\mathrm{\dfrac{d}{dt}}\,x(t) = -k\,x(t)</span></div>
+  <div class="row"><span class="label">Bold symbol, inline-size fraction</span><span class="tex">\boldsymbol{\tfrac{1}{2}\,m v^2}</span></div>
+  <div class="row"><span class="label">Continued fraction in bold</span><span class="tex">\mathbf{x = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2}}}</span></div>
+  <div class="row"><span class="label">The upstream report's example</span><span class="tex">\mathsf{\frac{ABC123}{xyz456}}\quad\mathsf{\dfrac{ABC123}{xyz456}}\quad\mathbf{\frac{ABC123}{xyz456}}\quad\mathbf{\dfrac{ABC123}{xyz456}}</span></div>
+
+  <h2>Fractions without font commands</h2>
+  <div class="row"><span class="label">Quadratic formula</span><span class="tex">x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span></div>
+  <div class="row"><span class="label">Bayes' theorem</span><span class="tex">P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}</span></div>
+  <div class="row"><span class="label">Nested text-size fraction</span><span class="tex">\tfrac{1}{2} + \dfrac{\tfrac{1}{3}}{1 + \tfrac{1}{4}}</span></div>
+  <div class="row"><span class="label">Binomial and sum</span><span class="tex">\sum_{k=0}^{n} \binom{n}{k} p^k (1-p)^{n-k} = 1</span></div>
+
+  <script src="../../dist/katex.js"></script>
+  <script>
+    for (const el of document.querySelectorAll('.tex')) {
+      katex.render(el.textContent, el, { displayMode: true, throwOnError: true })
+    }
+  </script>
+</body>
+</html>

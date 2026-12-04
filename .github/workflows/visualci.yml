@@ -1,0 +1,40 @@
+# Fork only (visualci-com/KaTeX): build KaTeX from this commit, screenshot the
+# formulas in visualci/pages, and compare them with VisualCI.
+name: VisualCI
+on:
+  push:
+    branches: ['replay/*-base']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    env:
+      VISUALCI_TOKEN: ${{ secrets.VISUALCI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable Corepack
+        run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: yarn
+      - name: Install dependencies
+        run: yarn --immutable
+      - name: Build KaTeX
+        run: yarn build
+      - name: Install Playwright
+        run: cd visualci && npm ci && npx playwright install --with-deps chromium
+      - name: Take screenshots
+        run: node visualci/shoot.mjs visualci-out
+      - uses: DocSpring/visualci/clients/github-action@v0.2.24
+        if: always() && env.VISUALCI_TOKEN != ''
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: visualci-out
